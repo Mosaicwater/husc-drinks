@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>husc. premium coconut water designed for social drinking</title>
+<meta name="claude:search" content="Launch page for husc., a glass-bottled coconut water brand for social drinking, launching in London. Visitors read the brand story and join a waitlist. Minimal editorial layout with large italic wordmark, photography, a scrolling ticker and menu-card style benefit boxes with line icons.">
+<meta name="description" content="husc. is a premium, glass-bottled coconut water brand rethinking the soft drinks offering in hospitality. Launching in London. Join the waitlist.">
+<meta property="og:title" content="husc. premium coconut water designed for social drinking">
+<meta property="og:description" content="Launching in London. Join the waitlist.">
+<meta property="og:image" content="images/pour.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter+Tight:ital,wght@0,400;0,500;1,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdfcf8; --ink:#111110; --green:#1f3b2c; --muted:#5f5e59;
+    --pad:clamp(20px,5vw,72px);
+    --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit}
+  .mono{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+
+  /* header */
+  header{display:flex;justify-content:space-between;align-items:center;padding:26px var(--pad);position:absolute;top:0;left:0;width:50%;z-index:5}
+  header nav{display:flex;gap:26px}
+  header nav a{text-decoration:none}
+  header nav a:hover{text-decoration:underline}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:max(640px,100vh)}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;padding:110px var(--pad) 56px}
+  .wordmark{font-weight:800;font-style:italic;font-size:clamp(96px,13vw,200px);letter-spacing:-.055em;line-height:.85;margin-left:-.05em}
+  .tag{margin-top:clamp(28px,4vw,48px);font-weight:400;font-size:clamp(24px,2.5vw,40px);line-height:1.1;text-transform:uppercase;letter-spacing:-.01em;max-width:18ch}
+  .sub{margin-top:18px;font-size:clamp(17px,1.4vw,21px);max-width:30ch}
+  .hero-img{position:relative;overflow:hidden}
+
+  /* waitlist */
+  .cta{margin-top:40px;align-self:flex-start;display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);text-decoration:none;font-family:var(--mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:18px 26px;min-height:44px;transition:background .2s}
+  .cta:hover,.cta:focus-visible{background:#3a3a37}
+  .cta span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(3px)}}
+  @media (prefers-reduced-motion:reduce){.cta span{animation:none}}
+  #waitlist-bottom{scroll-margin-top:40px}
+  .waitlist{margin-top:40px;max-width:440px}
+  .waitlist .mono{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .waitlist .mono::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+  .waitlist iframe{display:block;width:100%;border:0;min-height:150px}
+  .waitlist .pending{border:1px solid var(--ink);padding:15px 18px;font-size:15px;color:var(--muted)}
+  .privacy{margin-top:10px;font-size:12.5px;color:var(--muted);max-width:46ch}
+
+  /* ticker */
+  .ticker{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;white-space:nowrap;padding:20px 0}
+  .ticker-track{display:inline-flex;animation:tick 40s linear infinite}
+  .ticker span{padding:0 28px}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+  /* statement */
+  .statement{padding:clamp(96px,14vw,200px) var(--pad)}
+  .statement p.big{margin-top:28px;font-size:clamp(30px,4.2vw,64px);line-height:1.12;letter-spacing:-.02em;max-width:24ch}
+
+  /* story */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);padding:0 var(--pad) clamp(96px,12vw,180px);align-items:center}
+  .story-img{aspect-ratio:3/4}
+  .story-copy p{margin-top:24px;font-size:clamp(18px,1.6vw,23px);line-height:1.5;max-width:34ch}
+  .story-copy p.mono{font-size:13px;margin-top:0}
+  .story-copy p.sig{margin-top:32px;color:var(--muted)}
+
+  /* benefits: menu-card layout */
+  .benefits{border-top:1px solid var(--ink);padding:clamp(72px,9vw,130px) var(--pad);position:relative}
+  .benefits-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+  .benefits-head h2{font-weight:400;font-size:13px;line-height:1.55}
+  .stage{margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);align-items:start;position:relative}
+  .stage::before{content:"";position:absolute;left:-100vw;right:-100vw;top:calc(50% + 40px);border-top:1px solid var(--ink);opacity:.25}
+  .card{position:relative;border:1px solid var(--ink);background:var(--bg);padding:26px 24px 0;display:flex;flex-direction:column;min-height:280px}
+  .card .ic{width:56px;height:56px;stroke:var(--ink);fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{margin-top:36px;font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.1;letter-spacing:-.01em}
+  .card p{margin-top:8px;margin-bottom:22px;font-size:16px;color:var(--muted)}
+  .card h3:has(+ .foot){margin-bottom:22px}
+  .card .foot{margin:auto -24px 0;border-top:1px solid var(--ink);padding:10px 24px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .c2{margin-top:80px}
+  .c3{margin-top:160px}
+  .benefits .corner{margin-top:clamp(28px,4vw,56px);color:var(--muted);line-height:1.8}
+
+  /* next */
+  .next{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);padding:clamp(96px,12vw,180px) 0 clamp(96px,12vw,180px) var(--pad);align-items:center}
+  .next p.lead{margin-top:24px;font-size:clamp(22px,2.2vw,32px);line-height:1.3;max-width:24ch}
+  .next-img{aspect-ratio:4/5}
+
+  footer{border-top:1px solid var(--ink);padding:28px var(--pad);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer .mark{font-weight:800;font-style:italic;font-size:20px;letter-spacing:-.03em;text-transform:none;font-family:var(--sans)}
+  footer a{text-decoration:none}
+
+  @media (max-width:860px){
+    header{position:static;width:auto}
+    header > span{display:none}
+    header nav{width:100%;justify-content:space-between}
+    .hero,.story,.next{grid-template-columns:1fr}
+    .hero-text{padding-top:16px}
+    .hero-img{aspect-ratio:4/5}
+    .next{padding-right:var(--pad)}
+    .stage{grid-template-columns:1fr;gap:18px}
+    .stage::before{display:none}
+    .c2,.c3{margin-top:0}
+    .card{min-height:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="mono">
+  <span>London</span>
+  <nav>
+    <a href="#story">Our story</a>
+    <a href="#waitlist-bottom">Waitlist</a>
+    <a href="https://www.tiktok.com/@husc.drinks" target="_blank" rel="noopener">TikTok</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="wordmark">husc.</h1>
+      <p class="tag">Premium coconut water designed for social drinking</p>
+      <p class="sub">A healthier and naturally hydrating alternative to conventional soft drinks.</p>
+
+      <a class="cta" href="#waitlist-bottom">Join the waitlist <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-img"><img src="images/pour.jpg" alt="Coconut water being poured from a glass bottle into a wine glass with ice and fresh herbs"></div>
+  </section>
+
+  <div class="ticker mono" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Premium coconut water</span><span>✳</span><span>Designed for social drinking</span><span>✳</span><span>Glass-bottled</span><span>✳</span><span>Naturally hydrating</span><span>✳</span><span>Low in sugar</span><span>✳</span><span>Low in calories</span><span>✳</span><span>Launching in London</span><span>✳</span>
+      <span>Premium coconut water</span><span>✳</span><span>Designed for social drinking</span><span>✳</span><span>Glass-bottled</span><span>✳</span><span>Naturally hydrating</span><span>✳</span><span>Low in sugar</span><span>✳</span><span>Low in calories</span><span>✳</span><span>Launching in London</span><span>✳</span>
+    </div>
+  </div>
+
+  <section class="statement">
+    <p class="mono">Launching in London</p>
+    <p class="big">husc. is a premium, glass-bottled coconut water brand rethinking the soft drinks offering in hospitality.</p>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-img"><img src="images/booth.jpg" alt="Glass bottles and tumblers on a marble café table beside a leather banquette" loading="lazy"></div>
+    <div class="story-copy">
+      <p class="mono">How it started</p>
+      <p>The idea came from a problem my co-founder and I faced when we met at university. Whilst we loved the social side of going out, we didn’t always want to drink alcohol. And yet, the alternative options always felt too sugary, caffeinated, or just like an afterthought.</p>
+      <p>We wanted something that felt just as elevated and exciting as the drinks everyone else was ordering, without having to compromise on how we wanted to feel.</p>
+      <p class="mono sig">Téa Texier &amp; Paige Bains, co-founders</p>
+    </div>
+  </section>
+
+  <section class="benefits" aria-labelledby="why">
+    <div class="benefits-head">
+      <h2 id="why" class="mono">Why coconut water</h2>
+      <span class="mono">(270ml)</span>
+    </div>
+    <div class="stage">
+      <article class="card c1">
+        <svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5C20 5 9 18 9 25a11 11 0 0 0 22 0C31 18 20 5 20 5Z"/><path d="M14 26c1.5 1.4 3.2 1.4 4.7 0s3.2-1.4 4.6 0 3.2 1.4 4.7 0"/></svg>
+        <h3>Naturally hydrating</h3>
+        <p>A whole food, high in electrolytes and potassium.</p>
+        <div class="foot"><span>01</span><span>Whole food</span></div>
+      </article>
+      <article class="card c2">
+        <svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14 20 8l12 6v13l-12 6-12-6Z"/><path d="M8 14l12 6 12-6M20 20v13"/></svg>
+        <h3>Low in sugar</h3>
+        <div class="foot"><span>02</span><span>Low sugar</span></div>
+      </article>
+      <article class="card c3">
+        <svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c2 6 9 9 9 19a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 2 4 4 5 1-4 0-9 1-13Z"/><path d="M17 29a3.5 3.5 0 0 0 7 0c0-3-3.5-4-3.5-7-1.5 2-3.5 4-3.5 7Z"/></svg>
+        <h3>Low in calories</h3>
+        <p>Around 50kcal in a 270ml bottle.</p>
+        <div class="foot"><span>03</span><span>≈50 kcal</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="next-text">
+      <p class="mono">What’s next</p>
+      <p class="lead">Our signature coconut water will launch in cafés, restaurants and bars across London.</p>
+      <div class="waitlist" id="waitlist-bottom">
+        <p class="mono">Join the waitlist</p>
+        <div class="tally-slot"></div>
+        <p class="privacy">We’ll only use your email to tell you about the husc. launch. Unsubscribe any time. Form not showing? <a href="https://tally.so/r/81D9Bl" target="_blank" rel="noopener">Open it here</a>.</p>
+      </div>
+    </div>
+    <div class="next-img"><img src="images/table.jpg" alt="A glass of coconut water with ice and herbs next to a glass bottle on a sunlit table" loading="lazy"></div>
+  </section>
+</main>
+
+<footer class="mono">
+  <span class="mark">husc.</span>
+  <span>© <span id="yr"></span> Mosaic Water Ltd</span>
+  <a href="https://www.tiktok.com/@husc.drinks" target="_blank" rel="noopener">@husc.drinks</a>
+</footer>
+
+<script>
+  // Paste the Tally form id here (the part after tally.so/r/), e.g. "wA1bCd"
+  const TALLY_ID = "81D9Bl";
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const slots = document.querySelectorAll(".tally-slot");
+  if (TALLY_ID) {
+    slots.forEach(s => {
+      const f = document.createElement("iframe");
+      f.dataset.tallySrc = "https://tally.so/embed/" + TALLY_ID + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1";
+      f.title = "husc. waitlist";
+      f.height = "150";
+      s.appendChild(f);
+    });
+    const sc = document.createElement("script");
+    sc.src = "https://tally.so/widgets/embed.js";
+    sc.onload = () => window.Tally && Tally.loadEmbeds();
+    document.body.appendChild(sc);
+  } else {
+    slots.forEach(s => { s.innerHTML = '<div class="pending">Waitlist opening soon.</div>'; });
+  }
+</script>
+</body>
+</html>
